@@ -2,6 +2,9 @@ victoria-metrics-operator:
   operator:
      prometheus_converter_add_argocd_ignore_annotations: true
      enable_converter_ownership: true
+  admissionWebhooks:
+    certManager:
+      enabled: true
 kube-state-metrics:
   prometheus:
     monitor:
