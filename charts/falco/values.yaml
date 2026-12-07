@@ -47,3 +47,19 @@ falco:
           and not (longhorn_manager and proc.name = longhorn)
         override:
           condition: append
+
+    app-exceptions.yaml: |
+      - rule: Run shell untrusted
+        condition: >
+          and not (container.image.repository = "docker.io/freshrss/freshrss"
+                   and proc.pname = su
+                   and proc.cmdline = "sh -c php /var/www/FreshRSS/app/actualize_script.php")
+        override:
+          condition: append
+
+      - rule: Redirect STDOUT/STDIN to Network Connection in Container
+        condition: >
+          and not (container.image.repository = "docker.io/roundcube/roundcubemail"
+                   and proc.cmdline startswith "bash /wait-for-it.sh")
+        override:
+          condition: append
